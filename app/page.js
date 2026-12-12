@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { pkr, pkrExact } from "../lib/money.js";
+import Recommend from "./Recommend.js";
+import Halls from "./Halls.js";
 
 const BUFFER = 0.08; // cards, transport, gifts, surprises: our rule of thumb, labelled as such
 const COLORS = {
@@ -143,7 +145,7 @@ function Estimate({ onUseBudget }) {
 
   function apply(ev) {
     setRun((r) => {
-      if (ev.type === "start") return { ...r, mode: ev.mode, order: ev.lookups, calls: Object.fromEntries(ev.lookups.map((l) => [l.id, { status: "queued" }])) };
+      if (ev.type === "start") return { ...r, mode: ev.mode, plan: ev.plan, order: ev.lookups, calls: Object.fromEntries(ev.lookups.map((l) => [l.id, { status: "queued" }])) };
       if (ev.type === "step") {
         const prev = r.calls?.[ev.id] || {};
         return {
@@ -180,6 +182,12 @@ function Estimate({ onUseBudget }) {
     return { parts, buf, pick: pick + (run.done ? buf : 0), low: Math.round(low * (1 + BUFFER)), high: Math.round(high * (1 + BUFFER)), finished, total: run.order.length };
   }, [run, tier]);
 
+  const pricedLines = useMemo(
+    () => (run ? run.order.map(({ id }) => run.lines[id]?.line).filter((l) => l && l.status === "priced") : []),
+    [run]
+  );
+  const cateringLine = pricedLines.find((l) => l.id === "catering");
+  const hallGuests = run?.plan ? Math.max(run.plan.guests.mehndi, run.plan.guests.barat, run.plan.guests.walima) : 0;
   const shown = useCountUp(calc?.pick || 0);
   const setG = (k) => (e) => setGuests((g) => ({ ...g, [k]: Math.max(0, Number(e.target.value) || 0) }));
 
@@ -404,9 +412,20 @@ function Estimate({ onUseBudget }) {
             </div>
           </section>
 
+          {run.done && calc.pick > 0 && (
+            <div className="wrap-in">
+              <Recommend lines={pricedLines} tier={tier} onUseBudget={onUseBudget} />
+            </div>
+          )}
+          {run.done && hallGuests > 0 && (
+            <div className="wrap-in">
+              <Halls city={run.city} guests={hallGuests} perHeadHint={cateringLine ? Math.round((cateringLine.unitLow + cateringLine.unitHigh) / 2) : 0} />
+            </div>
+          )}
+
           {run.venues?.length > 0 && (
             <section className="halls">
-              <h2>Halls to call in {run.city}</h2>
+              <h2>More halls to call in {run.city}</h2>
               <p>Found by the agent while it priced your shaadi.</p>
               <ul className="hall-grid">
                 {run.venues.map((v) => (
