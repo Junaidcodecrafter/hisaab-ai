@@ -117,7 +117,10 @@ function Estimate({ onUseBudget }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ city, guests, goldTolas: gold, tier }),
       });
-      if (!res.ok || !res.body) throw new Error(`the server answered ${res.status}`);
+      if (!res.ok || !res.body) {
+        const j = await res.json().catch(() => null);
+        throw new Error(j?.error || `the server answered ${res.status}`);
+      }
       const reader = res.body.getReader();
       const dec = new TextDecoder();
       let buf = "";
@@ -133,7 +136,7 @@ function Estimate({ onUseBudget }) {
         }
       }
     } catch (err) {
-      setRun((r) => ({ ...r, error: `The estimate stopped because ${err.message}. Run it again.` }));
+      setRun((r) => ({ ...r, error: `${err.message.replace(/\.$/, "")}. Please try again.` }));
     }
     setRun((r) => ({ ...r, done: true, t1: r.t1 || Date.now() }));
   }

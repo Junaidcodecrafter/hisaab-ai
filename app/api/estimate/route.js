@@ -25,6 +25,12 @@ export async function POST(req) {
     goldTolas: clamp(body.goldTolas, 0, 100),
     tier: ["simple", "standard", "grand"].includes(body.tier) ? body.tier : "standard",
   };
+  if (!process.env.OLOSTEP_API_KEY && process.env.NODE_ENV === "production") {
+    return Response.json(
+      { error: "Live prices are not configured on this server: OLOSTEP_API_KEY is missing." },
+      { status: 503 }
+    );
+  }
   const live = !!process.env.OLOSTEP_API_KEY && !body.sample;
   const lookups = planLookups(plan);
   const enc = new TextEncoder();
