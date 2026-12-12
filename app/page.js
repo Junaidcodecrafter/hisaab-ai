@@ -63,7 +63,7 @@ export default function Home() {
   const [tab, setTab] = useState("estimate");
   const [budget, setBudget] = useStored("hisaab.budget", 0);
   const [kharcha, setKharcha] = useStored("hisaab.kharcha", []);
-  const [nyota, setNyota] = useStored("hisaab.nyota", []);
+  const [salami, setSalami] = useStored("hisaab.salami", []);
 
   return (
     <>
@@ -75,7 +75,7 @@ export default function Home() {
             <span className="ur" lang="ur">حساب</span>
           </a>
           <nav className="tabs" role="tablist" aria-label="Sections">
-            {[["estimate", "Estimate"], ["kharcha", "Kharcha"], ["nyota", "Nyota"]].map(([id, n]) => (
+            {[["estimate", "Estimate"], ["kharcha", "Kharcha"], ["salami", "Salami"]].map(([id, n]) => (
               <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>{n}</button>
             ))}
           </nav>
@@ -86,12 +86,12 @@ export default function Home() {
       <main className="wrap">
         {tab === "estimate" && <Estimate onUseBudget={(n) => { setBudget(n); setTab("kharcha"); window.scrollTo({ top: 0 }); }} />}
         {tab === "kharcha" && <Kharcha budget={budget} setBudget={setBudget} rows={kharcha} setRows={setKharcha} />}
-        {tab === "nyota" && <Nyota rows={nyota} setRows={setNyota} />}
+        {tab === "salami" && <Salami rows={salami} setRows={setSalami} />}
       </main>
 
       <footer className="wrap foot">
         <span>Every price is researched live by <a href="https://www.olostep.com" target="_blank" rel="noreferrer">Olostep</a> when you ask, with a link to its source.</span>
-        <span>Your kharcha and nyota never leave this browser.</span>
+        <span>Your kharcha and salami never leave this browser.</span>
       </footer>
     </>
   );
@@ -522,9 +522,9 @@ function Kharcha({ budget, setBudget, rows, setRows }) {
   );
 }
 
-/* ================= Nyota ================= */
+/* ================= Salami ================= */
 
-function Nyota({ rows, setRows }) {
+function Salami({ rows, setRows }) {
   const [f, setF] = useState({ name: "", amount: "", dir: "in", occasion: "" });
   const received = rows.filter((r) => r.dir === "in").reduce((s, r) => s + r.amount, 0);
   const given = rows.filter((r) => r.dir === "out").reduce((s, r) => s + r.amount, 0);
@@ -552,7 +552,7 @@ function Nyota({ rows, setRows }) {
     <>
       <div className="page-h">
         <div>
-          <h1>Nyota register</h1>
+          <h1>Salami register</h1>
           <p>Who gave what, and what you gave them. When their family's shaadi comes, Hisaab shows what you owe back, so nobody has to remember.</p>
         </div>
       </div>
@@ -615,7 +615,7 @@ function Nyota({ rows, setRows }) {
         )}
         <div className="foot-row">
           <span className="note"> </span>
-          <button className="btn-o" disabled={!rows.length} onClick={() => downloadCsv("nyota.csv", [["Date", "Name", "Occasion", "Direction", "Amount"], ...rows.map((r) => [r.date, r.name, r.occasion, r.dir === "in" ? "They gave us" : "We gave them", r.amount])])}>Download spreadsheet</button>
+          <button className="btn-o" disabled={!rows.length} onClick={() => downloadCsv("salami.csv", [["Date", "Name", "Occasion", "Direction", "Amount"], ...rows.map((r) => [r.date, r.name, r.occasion, r.dir === "in" ? "They gave us" : "We gave them", r.amount])])}>Download spreadsheet</button>
         </div>
       </div>
     </>

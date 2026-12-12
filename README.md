@@ -1,6 +1,6 @@
 # Hisaab حساب: the shaadi money agent
 
-**What will this shaadi cost, today?** Hisaab is an AI agent that answers that question with live prices from the web, not a fixed table. It writes every cost into one register with a link to the page each price came from. It then helps the family keep the money straight: a **kharcha** ledger for what's paid, still owed and borrowed, and a **nyota register** for salami given and received.
+**What will this shaadi cost, today?** Hisaab is an AI agent that answers that question with live prices from the web, not a fixed table. It writes every cost into one register with a link to the page each price came from. It then helps the family keep the money straight: a **kharcha** ledger for what's paid, still owed and borrowed, and a **salami register** for money given and received at other families' shaadis.
 
 Built for Olostep's *Agents at Work* hackathon (Lahore, Dec 2026).
 
@@ -20,7 +20,7 @@ Built for Olostep's *Agents at Work* hackathon (Lahore, Dec 2026).
 
 ## The problem
 
-In Pakistan, a wedding is the biggest expense most families ever face, and prices move every week. With gold near Rs 5 lakh a tola and marquees refusing to fix rates far ahead, last year's numbers are useless. Families still plan with word of mouth and notebook sums, and the nyota (who gave what, and what you owe back) lives in an elder's memory.
+In Pakistan, a wedding is the biggest expense most families ever face, and prices move every week. With gold near Rs 5 lakh a tola and marquees refusing to fix rates far ahead, last year's numbers are useless. Families still plan with word of mouth and notebook sums, and the salami (who gave what, and what you owe back) lives in an elder's memory.
 
 **Who it serves:** families planning a shaadi, and the wedding planners, marquees and caterers who need to give clients a realistic all-in quote on the spot.
 
@@ -55,7 +55,7 @@ family's plan (city, guests per function, gold tolas, style)
  total for chosen style, full low–high range, +8% buffer (labelled as our assumption)
         │
         ▼
- "Use as my budget"  ──►  Kharcha ledger  ──►  Nyota register
+ "Use as my budget"  ──►  Kharcha ledger  ──►  Salami register
 ```
 
 Results are cached in memory for 6 hours per question, so repeat runs don't burn credits.
@@ -66,7 +66,7 @@ Results are cached in memory for 6 hours per question, so repeat runs don't burn
 - **A source link on every line.** Any price can be checked
 - **Halls found** in your city, from Olostep Search
 - **Kharcha ledger:** paid, still to pay, borrowed, lent; tracked against the budget; vendor balances can be marked paid
-- **Nyota register:** who gave what at which shaadi, and *what you owe back* to each family when their shaadi comes
+- **Salami register:** who gave what at which shaadi, and *what you owe back* to each family when their shaadi comes
 - CSV download for both ledgers; the register prints cleanly
 - No login. Ledgers stay in the browser
 

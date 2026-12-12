@@ -12,7 +12,7 @@ import "./globals.css";
 export const metadata = {
   title: "Hisaab — know what your shaadi costs, today",
   description:
-    "An AI agent that prices a Pakistani wedding live from the web with Olostep, a source link for every rupee, plus a kharcha ledger and nyota register.",
+    "An AI agent that prices a Pakistani wedding live from the web with Olostep, a source link for every rupee, plus a kharcha ledger and salami register.",
 };
 
 export const viewport = { width: "device-width", initialScale: 1, themeColor: "#8E1B3A" };

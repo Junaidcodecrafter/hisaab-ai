@@ -3,7 +3,7 @@
 ## Before recording
 1. Deploy on Vercel with `OLOSTEP_API_KEY` set.
 2. Run one Lahore estimate once beforehand, so it's cached and the take is smooth. Check that the badge says **Live prices**.
-3. Pre-fill 3–4 nyota entries (e.g. Khalu Aslam gave 10,000; you gave him 5,000).
+3. Pre-fill 3–4 salami entries (e.g. Khalu Aslam gave 10,000; you gave him 5,000).
 
 ## Shot list
 | Time | On screen | Say (Urdu/English mix works best) |
@@ -14,13 +14,13 @@
 | 30–40s | Click a source link under gold or catering | "Every rupee has a source. Click it, check it." |
 | 40–48s | Total + range, then halls found | "Total, a realistic range, and real halls to call." |
 | 48–56s | "Use as my budget", Kharcha tab, add a 'Marquee advance' | "Then it tracks every payment, what's still owed, and what you borrowed." |
-| 56–68s | Nyota tab, "What you owe back" | "And the nyota register. Khalu gave 10,000; when his son's shaadi comes, Hisaab reminds you." |
+| 56–68s | Salami tab, "What you owe back" | "And the salami register. Khalu gave 10,000; when his son's shaadi comes, Hisaab reminds you." |
 | 68–75s | Logo + repo link | "Built with @olostep. Link in comments." |
 
 ## X post
 Every Pakistani family asks the same question before a shaadi: kitna kharcha hoga?
 
-I built Hisaab: an AI agent that checks TODAY's prices (gold, marquee per-head, decor, dresses) live on the web with @olostep, writes them into one register with a source on every rupee, and keeps your kharcha + nyota.
+I built Hisaab: an AI agent that checks TODAY's prices (gold, marquee per-head, decor, dresses) live on the web with @olostep, writes them into one register with a source on every rupee, and keeps your kharcha + salami.
 
 Built in one night at #AgentsAtWork 🇵🇰
 [video] [repo link]
@@ -32,7 +32,7 @@ At Olostep's Agents at Work hackathon I built **Hisaab** (حساب), an AI agent
 • runs 9 live web lookups in parallel with Olostep to price halls, catering, gold, decor, dresses and makeup in your city
 • shows a source link next to every rupee
 • tracks every payment, vendor balance and loan
-• keeps the nyota register: who gave what, and what you owe back at their shaadi
+• keeps the salami register: who gave what, and what you owe back at their shaadi
 
 Would your family use this? Comments welcome.
 
