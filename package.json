@@ -1,0 +1,19 @@
+{
+  "name": "hisaab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hisaab: the shaadi money agent. Live Pakistani wedding prices via Olostep, plus a kharcha ledger and nyota register.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/gulzar": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "next": "^15.5.29",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  }
+}
