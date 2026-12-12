@@ -4,6 +4,20 @@
 
 Built for Olostep's *Agents at Work* hackathon (Lahore, Dec 2026).
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/estimate.png" alt="Hisaab estimate screen: planner form and the arch card showing the total for a standard shaadi in Lahore" width="900">
+</p>
+
+<p align="center">
+  <img src="docs/kharcha.png" alt="Kharcha ledger with a budget set from the estimate" width="560">
+  &nbsp;
+  <img src="docs/mobile.png" alt="Hisaab on a phone: total, cost split and Track spending button" width="230">
+</p>
+
+*These screenshots were taken in sample mode (illustrative figures, labelled "Sample run, not live prices" in the app). With an API key, every line is live and carries a source link.*
+
 ## The problem
 
 In Pakistan, a wedding is the biggest expense most families ever face, and prices move every week. With gold near Rs 5 lakh a tola and marquees refusing to fix rates far ahead, last year's numbers are useless. Families still plan with word of mouth and notebook sums, and the nyota (who gave what, and what you owe back) lives in an elder's memory.
