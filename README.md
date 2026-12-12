@@ -4,6 +4,8 @@
 
 Built for Olostep's *Agents at Work* hackathon (Lahore, Dec 2026).
 
+**Live demo: https://hisaab-ai-deploy.vercel.app/**
+
 ## Screenshots
 
 <p align="center">

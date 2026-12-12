@@ -1,14 +1,15 @@
 :root {
-  --canvas: #ffffff;
-  --surface: #faf6f7;
-  --line: #ece3e6;
-  --line-strong: #dccfd4;
+  --page: #f3e2e7;
+  --canvas: #fcf3f5;
+  --surface: #f6e6ea;
+  --line: #e8d1d8;
+  --line-strong: #d6b9c3;
   --ink: #1c1320;
   --ink-2: #4a3e4d;
   --ink-soft: #7a6e7c;
   --ruby: #8e1b3a;
   --ruby-deep: #5c0e25;
-  --ruby-soft: #f7e8ed;
+  --ruby-soft: #f1d8e0;
   --gold: #c99a2e;
   --gold-soft: #f6ecd2;
   --foil: linear-gradient(100deg, #f3dc9a 0%, #d6a840 38%, #fbe9b4 55%, #c4912a 100%);
@@ -30,7 +31,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  background: var(--canvas);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--ui);
   font-size: 15.5px;
@@ -46,7 +47,7 @@ button, input, select { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* ---------- nav ---------- */
-.nav { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, 0.86); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(243, 226, 231, 0.88); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand svg { flex: none; }
