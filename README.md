@@ -1,5 +1,7 @@
 # Hisaab حساب: the shaadi money agent
 
+Built solo, from zero, in under 8 hours. I joined Olostep's Agents at Work hackathon at 2:10 AM on the final night with no idea and no code, and the deadline was 10:00 AM. Researching the idea, designing, building, deploying and recording the demo all happened in that window.
+
 **What will this shaadi cost, today?** Hisaab is an AI agent that answers that question with live prices from the web, not a fixed table. It writes every cost into one register with a link to the page each price came from. It then helps the family keep the money straight: a **kharcha** ledger for what's paid, still owed and borrowed, and a **salami register** for money given and received at other families' shaadis.
 
 Built for Olostep's *Agents at Work* hackathon (Lahore, Dec 2026).
