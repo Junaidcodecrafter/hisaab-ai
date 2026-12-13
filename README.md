@@ -22,7 +22,7 @@ Built for Olostep's *Agents at Work* hackathon (Lahore, Dec 2026).
 
 ## The problem
 
-In Pakistan, a wedding is the biggest expense most families ever face, and prices move every week. With gold near Rs 5 lakh a tola and marquees refusing to fix rates far ahead, last year's numbers are useless. Families still plan with word of mouth and notebook sums, and the salami (who gave what, and what you owe back) lives in an elder's memory.
+In Pakistan, a wedding is the biggest expense most families ever face, and prices move every week. With gold at several lakh rupees a tola and marquees refusing to fix rates far ahead, last year's numbers are useless. Families still plan with word of mouth and notebook sums, and the salami (who gave what, and what you owe back) lives in an elder's memory.
 
 **Who it serves:** families planning a shaadi, and the wedding planners, marquees and caterers who need to give clients a realistic all-in quote on the spot.
 
@@ -60,7 +60,7 @@ family's plan (city, guests per function, gold tolas, style)
  "Use as my budget"  ──►  Kharcha ledger  ──►  Salami register
 ```
 
-Results are cached in memory for 6 hours per question, so repeat runs don't burn credits.
+Results are cached in memory for 6 hours per question, so repeat runs don't burn credits. The app says when a price was reused and when it was looked up, and counts only the new Olostep calls it made.
 
 ## Features
 
@@ -75,7 +75,7 @@ Results are cached in memory for 6 hours per question, so repeat runs don't burn
 ## Run it
 
 ```bash
-git clone <this repo> && cd hisaab
+git clone https://github.com/Junaidcodecrafter/hisaab-ai && cd hisaab-ai
 npm install
 cp .env.example .env.local   # add your OLOSTEP_API_KEY
 npm run dev                  # http://localhost:3000
@@ -83,14 +83,28 @@ npm run dev                  # http://localhost:3000
 
 Without a key, the app runs a **sample mode** with illustrative figures, clearly labelled "Sample run, not live prices", so the interface can be tried. With a key, every number is live.
 
-Deploy: import the repo on Vercel and add `OLOSTEP_API_KEY` as an environment variable.
+Deploy: import the repo on Vercel and add `OLOSTEP_API_KEY` as an environment variable. On the public site, sample mode is switched off: without a key, the app shows an error instead of made-up prices.
+
+Spend protection: each IP can run 8 estimates and 12 hall searches per hour, and the site stops at 400 estimates and 300 hall searches a day (override with `HISAAB_ESTIMATES_PER_HOUR`, `HISAAB_ESTIMATES_PER_DAY`, `HISAAB_HALLS_PER_HOUR`, `HISAAB_HALLS_PER_DAY`). Counters live in server memory, so on serverless hosting use a shared store such as Vercel KV before serving heavy traffic.
+
+Tests: `npm test` runs the money and budget-planner tests.
 
 ## Stack
 
 Next.js 15 (App Router), React 19, plain CSS, self-hosted fonts (Cormorant Garamond, Plus Jakarta Sans, Gulzar). Olostep for all web data.
 
+## How Hisaab keeps its numbers honest
+
+- Only cities Hisaab knows are priced (pick from the list), so free text never reaches the agent's questions.
+- Every price must be plausible for its category, or it is left out and shown as "Not priced". The total then says "Partial total" and names what is missing.
+- Each line shows the pages the agent says it took the figures from, the exact wording of the price where it gave one, and what the price covers. Social media pages are never used as sources.
+- The budget planner is plain arithmetic on the prices above. It stops once you are within budget.
+
 ## Honest limits
 
 - Web prices are advertised prices. Real quotes vary, which is why Hisaab shows a range and its sources instead of one magic number.
 - Gold is priced at the raw 22k rate; making charges are extra.
+- Simple, Standard and Grand pick the low, middle and top of each researched price range. They are not three different sets of vendors.
+- Hall prices and phone numbers are read from public listings and are not checked with the venues. Confirm before paying an advance.
+- Invitations, transport, tax and family outfits are covered only by the 8% rule-of-thumb extras.
 - The 8% buffer for cards, transport and gifts is a rule of thumb, and the app says so.

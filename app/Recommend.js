@@ -31,7 +31,7 @@ export default function Recommend({ lines, tier, onUseBudget }) {
           {under && <button className="link" onClick={() => onUseBudget(budget)}>Track spending against {pkr(budget)}</button>}
         </div>
       )}
-      {text.trim() && !budget && <div className="reco-sum over" role="alert">Couldn't read that. Try a number such as 4000000 or 40 lakh.</div>}
+      {text.trim() && !budget && <div className="reco-sum over" role="alert">Couldn't read that budget. Try 40 lakh, 1.2 crore or the full amount such as 4000000.</div>}
 
       {r.plan && (
         <div className="reco-plan">

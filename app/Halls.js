@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { pkr, pkrExact, toPkr } from "../lib/money.js";
 
+const safeHref = (u) => { try { const x = new URL(u); return x.protocol === "http:" || x.protocol === "https:" ? x.href : undefined; } catch { return undefined; } };
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
 
 export default function Halls({ city, guests, perHeadHint }) {
@@ -17,7 +18,7 @@ export default function Halls({ city, guests, perHeadHint }) {
       const res = await fetch("/api/halls", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ city }) });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(j.error || `the server answered ${res.status}`);
-      setState({ status: "done", halls: j.halls || [], sources: j.sources || [] });
+      setState({ status: "done", halls: j.halls || [], cachedAt: j.cachedAt || null });
     } catch (e) {
       setState({ status: "error", message: String(e.message || e) });
     }
@@ -33,8 +34,10 @@ export default function Halls({ city, guests, perHeadHint }) {
   const halls = (state.halls || [])
     .map((h) => {
       const tooSmall = h.capacity && h.capacity < guests;
-      const fits = h.low && maxHead ? h.low <= maxHead : null;
-      return { ...h, tooSmall, fits };
+      // "fits" looks at the whole range: only when even the top of the range is within your max.
+      const fits = h.low && maxHead ? (h.high || h.low) <= maxHead : null;
+      const partly = h.low && maxHead && !fits ? h.low <= maxHead : false;
+      return { ...h, tooSmall, fits, partly };
     })
     .sort((a, b) => {
       const rank = (h) => (h.tooSmall ? 2 : h.low ? 0 : 1);
@@ -70,30 +73,32 @@ export default function Halls({ city, guests, perHeadHint }) {
               <div className="hf-top">
                 <b>{h.name}</b>
                 {h.fits === true && <span className="tag fit">Within your max</span>}
-                {h.fits === false && <span className="tag over">Above your max</span>}
+                {h.fits === false && h.partly && <span className="tag part">Cheapest menu fits</span>}
+                {h.fits === false && !h.partly && <span className="tag over">Above your max</span>}
               </div>
               <div className="hf-meta">{[h.area, h.capacity ? `up to ${h.capacity} guests` : null].filter(Boolean).join(" · ") || city}</div>
               <div className="hf-price">
                 {h.low ? (
                   <>
-                    <strong>{pkrExact(h.low)}{h.high && h.high !== h.low ? ` to ${pkrExact(h.high)}` : ""}</strong>
+                    <strong>{h.high && h.high !== h.low ? `${pkrExact(h.low)} to ${pkrExact(h.high)}` : `From ${pkrExact(h.low)}`}</strong>
                     <span>per head</span>
                     <em>about {pkr(h.low * guests)} to {pkr((h.high || h.low) * guests)} for {guests} guests, food only</em>
                   </>
                 ) : <span>Price on request</span>}
               </div>
+              {h.conditions && <div className="hf-meta">Note from listing: {h.conditions}</div>}
               {h.tooSmall && <div className="hf-warn">Capacity {h.capacity} is below your {guests} guests.</div>}
               <div className="hf-act">
                 {h.phone?.mobile && <a className="a-chip wa" href={`https://wa.me/${h.phone.e164}?text=${encodeURIComponent(message(h))}`} target="_blank" rel="noreferrer">WhatsApp</a>}
                 {h.phone && <a className="a-chip" href={`tel:+${h.phone.e164}`}>Call {h.phone.display}</a>}
                 <button className="a-chip" onClick={() => copy(h)}>{copied === h.name ? "Copied" : "Copy message"}</button>
-                {h.url && <a className="a-chip" href={h.url} target="_blank" rel="noreferrer">Source: {host(h.url)}</a>}
+                {h.url && <a className="a-chip" href={safeHref(h.url)} target="_blank" rel="noreferrer noopener">Source: {host(h.url)}</a>}
               </div>
             </li>
           ))}
         </ul>
       )}
-      {halls.length > 0 && <p className="hf-note">Prices and numbers are taken from each venue's public listing by Olostep. Menus and rates change, so confirm with the venue before paying an advance.</p>}
+      {halls.length > 0 && <p className="hf-note">Prices and phone numbers were read from public listings by Olostep and have not been checked with the venues. Tax, menus and dates change the price, so call to confirm before paying an advance.{state.cachedAt ? ` This list was looked up at ${new Date(state.cachedAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} and reused (kept up to 6 hours).` : ""}</p>}
     </section>
   );
 }

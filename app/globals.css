@@ -362,3 +362,19 @@ body { overflow-x: hidden; }
 .reco-end.ok { background: var(--paid-soft); color: #1f5a3d !important; }
 .reco-end.over { background: var(--ruby-soft); color: var(--ruby-deep) !important; }
 @media (max-width: 600px) { .reco-plan li { grid-template-columns: 28px 1fr; } .reco-plan li .reco-save { grid-column: 2; text-align: left; } }
+
+/* audit fixes */
+.fs { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: inherit; }
+.fs:disabled { opacity: 0.7; }
+.field-err { margin: 6px 0 0; color: var(--ruby-deep); font-size: 13px; }
+.tiernote { margin: -4px 0 0 !important; text-align: left !important; }
+.a-warn { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.12); color: #fff; font-size: 13px; line-height: 1.45; }
+.link-inv { background: none; border: 0; padding: 0; color: #f3dc9a; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sdot { width: 8px; height: 8px; border-radius: 50%; background: var(--ruby); flex: none; margin-top: 6px; }
+.src .sdot { margin-top: 0; }
+.item .cv, .item .qu { grid-column: 2; font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; max-width: 520px; }
+.item .qu { font-style: italic; }
+.reuse { margin: 0 0 12px; font-size: 12.5px; color: var(--ink-soft); }
+.save-warn { background: var(--ruby-soft); color: var(--ruby-deep); padding: 10px 14px; border-radius: var(--r-md); font-size: 13.5px; }
+.tag.part { background: var(--gold-soft); color: #7a5a10; }

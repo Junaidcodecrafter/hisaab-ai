@@ -3,16 +3,14 @@
 
 import { answer } from "../../../lib/olostep.js";
 import { toPkr } from "../../../lib/money.js";
-import { cached } from "../../../lib/agent.js";
+import { cached, cleanSources } from "../../../lib/agent.js";
+import { canonicalCity } from "../../../lib/cities.js";
+import { guard } from "../../../lib/guard.js";
 
 export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 
 const year = () => new Date().getFullYear();
-
-function cleanCity(c) {
-  return String(c || "Lahore").replace(/[^\p{L}\s.-]/gu, "").trim().slice(0, 40) || "Lahore";
-}
 
 function phoneOf(raw) {
   const m = String(raw || "").match(/(?:\+?92|0)[\d\s().-]{8,14}\d/);
@@ -43,16 +41,19 @@ export async function POST(req) {
   if (!process.env.OLOSTEP_API_KEY) {
     return Response.json({ error: "Live prices are not configured on this server: OLOSTEP_API_KEY is missing." }, { status: 503 });
   }
-  const body = await req.json().catch(() => ({}));
-  const city = cleanCity(body.city);
+  const body = (await req.json().catch(() => null)) || {};
+  const city = canonicalCity(typeof body === "object" ? body.city : "");
+  if (!city) return Response.json({ error: "Hisaab doesn't cover that city yet." }, { status: 400 });
+  const blocked = guard(req, "halls");
+  if (blocked) return blocked;
 
-  const task = `List 8 wedding marquees, banquet halls or wedding venues in ${city}, Pakistan that publish their per-head menu price in ${year()}. For each give the venue name, area, the per-head price range in PKR, guest capacity, a contact phone number exactly as the venue publishes it, and the page URL where you found it. Include some budget-friendly venues as well as premium ones. Only include details the venue itself publishes.`;
+  const task = `List 8 wedding marquees, banquet halls or wedding venues in ${city}, Pakistan that publish their per-head menu price in ${year()}. For each give the venue name, area, the per-head price range in PKR, guest capacity, a contact phone number exactly as the venue publishes it, and the page URL where you found it. Include some budget-friendly venues as well as premium ones. Put anything that changes the price in conditions, such as tax not included, lunch only, weekday only or a minimum guest count. Only include details the venue itself publishes.`;
   const format = {
-    halls: [{ name: "", area: "", per_head_low_pkr: "", per_head_high_pkr: "", capacity: "", phone: "", source_url: "" }],
+    halls: [{ name: "", area: "", per_head_low_pkr: "", per_head_high_pkr: "", capacity: "", phone: "", conditions: "", source_url: "" }],
   };
 
   try {
-    const res = await cached(`halls2:${city.toLowerCase()}`, () => answer(task, format));
+    const res = await cached(`halls2:${city}`, () => answer(task, format), (r) => Array.isArray(r?.json?.halls) && r.json.halls.length > 0);
     const raw = Array.isArray(res.json?.halls) ? res.json.halls : [];
     const seen = new Set();
     const halls = [];
@@ -65,7 +66,8 @@ export async function POST(req) {
       if (lo && !hi) hi = lo;
       if (hi && !lo) lo = hi;
       if (lo && hi && lo > hi) [lo, hi] = [hi, lo];
-      const cap = parseInt(String(h.capacity || "").replace(/[^\d]/g, ""), 10);
+      const nums = (String(h.capacity || "").replace(/,/g, "").match(/\d+/g) || []).map(Number);
+      const cap = nums.length ? Math.max(...nums) : NaN;
       halls.push({
         name,
         area: String(h.area || "").trim().slice(0, 60),
@@ -73,11 +75,13 @@ export async function POST(req) {
         high: hi,
         capacity: cap >= 20 && cap <= 5000 ? cap : null,
         phone: phoneOf(h.phone),
-        url: urlOf(h.source_url),
+        url: cleanSources([urlOf(h.source_url)].filter(Boolean))[0] || null,
+        conditions: String(h.conditions || "").replace(/\s+/g, " ").trim().slice(0, 120),
       });
     }
-    return Response.json({ city, halls: halls.slice(0, 10), sources: (res.sources || []).slice(0, 5), cached: !!res.cached });
+    return Response.json({ city, halls: halls.slice(0, 10), cached: !!res.cached, cachedAt: res.cachedAt || null });
   } catch (e) {
-    return Response.json({ error: `Couldn't load halls just now (${String(e.message || e).slice(0, 100)}). Please try again.` }, { status: 502 });
+    console.error("[halls] failed", e?.message);
+    return Response.json({ error: "Couldn't load halls just now. Please try again in a minute." }, { status: 502 });
   }
 }
