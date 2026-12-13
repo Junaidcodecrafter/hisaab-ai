@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import { pkr } from "../lib/money.js";
-import { toPkr } from "../lib/money.js";
-import { recommend } from "../lib/recommend.js";
+import { recommend, parseBudget } from "../lib/recommend.js";
 
 export default function Recommend({ lines, tier, onUseBudget }) {
   const [text, setText] = useState("");
-  const budget = text.trim() ? toPkr(text) : null;
+  const budget = parseBudget(text);
   const r = recommend({ lines, tier, budget });
   const over = r.gap !== null && r.gap > 0;
   const under = r.gap !== null && r.gap <= 0;
@@ -34,6 +33,27 @@ export default function Recommend({ lines, tier, onUseBudget }) {
       )}
       {text.trim() && !budget && <div className="reco-sum over" role="alert">Couldn't read that. Try a number such as 4000000 or 40 lakh.</div>}
 
+      {r.plan && (
+        <div className="reco-plan">
+          <h3>{r.plan.reached ? `A plan that gets you to ${pkr(budget)}` : "The closest plan"}</h3>
+          <ol>
+            {r.plan.steps.map((st, i) => (
+              <li key={i}>
+                <span className="n">{i + 1}</span>
+                <div><b>{st.title}</b><span>{st.detail}</span></div>
+                <div className="reco-save"><strong>saves {pkr(st.saves)}</strong><em>total {pkr(st.after)}</em></div>
+              </li>
+            ))}
+          </ol>
+          <p className={`reco-end ${r.plan.reached ? "ok" : "over"}`}>
+            {r.plan.reached
+              ? <>With these changes the estimate comes to <b>{pkr(r.plan.final)}</b>, within your {pkr(budget)}.</>
+              : <>Even with every cut above, the estimate is <b>{pkr(r.plan.final)}</b>, still {pkr(r.plan.short)} over. Consider fewer functions or a smaller guest list.</>}
+          </p>
+        </div>
+      )}
+
+      {r.tips.length > 0 && <h3 className="reco-sub">{r.plan ? "Or change one thing at a time" : "Ways to spend less"}</h3>}
       <ol className="reco-list">
         {r.tips.map((t) => {
           const closes = over ? Math.min(100, Math.round((t.saves / r.gap) * 100)) : null;

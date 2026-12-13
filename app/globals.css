@@ -349,3 +349,16 @@ body { overflow-x: hidden; }
 .tag.fit { background: var(--paid-soft); color: #1f5a3d; }
 .tag.over { background: var(--ruby-soft); color: var(--ruby-deep); }
 .hf-note { margin-top: 14px; font-size: 12.5px; }
+.reco-plan { margin-top: 20px; padding: 18px 20px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); }
+.reco-plan h3, .reco-sub { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 0 0 6px; }
+.reco-sub { margin-top: 24px; font-size: 20px; }
+.reco-plan ol { list-style: none; margin: 8px 0 0; padding: 0; }
+.reco-plan li { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; }
+.reco-plan li:first-child { border-top: 0; }
+.reco-plan .n { width: 24px; height: 24px; border-radius: 50%; background: var(--ruby); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+.reco-plan li b { display: block; font-size: 15px; }
+.reco-plan li div > span { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+.reco-end { margin: 10px 0 0 !important; padding: 10px 14px; border-radius: var(--r-sm); font-size: 14px; max-width: none !important; }
+.reco-end.ok { background: var(--paid-soft); color: #1f5a3d !important; }
+.reco-end.over { background: var(--ruby-soft); color: var(--ruby-deep) !important; }
+@media (max-width: 600px) { .reco-plan li { grid-template-columns: 28px 1fr; } .reco-plan li .reco-save { grid-column: 2; text-align: left; } }
