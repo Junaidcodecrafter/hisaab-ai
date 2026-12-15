@@ -8,6 +8,7 @@ import { planLookups, runLookup, findVenues } from "../../../lib/agent.js";
 import { sampleLine } from "../../../lib/sample.js";
 import { canonicalCity } from "../../../lib/cities.js";
 import { guard } from "../../../lib/guard.js";
+import { hasOlostepKey } from "../../../lib/olostep.js";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -26,10 +27,10 @@ export async function POST(req) {
     return Response.json({ error: "Hisaab doesn't price that city yet. Pick one from the list, such as Lahore, Karachi or Islamabad." }, { status: 400 });
   }
   const production = process.env.NODE_ENV === "production";
-  if (!process.env.OLOSTEP_API_KEY && production) {
+  if (!hasOlostepKey() && production) {
     return Response.json({ error: "Live prices are not configured on this server: OLOSTEP_API_KEY is missing." }, { status: 503 });
   }
-  const live = !!process.env.OLOSTEP_API_KEY && !(body.sample === true && !production);
+  const live = hasOlostepKey() && !(body.sample === true && !production);
   if (live) {
     const blocked = guard(req, "estimate");
     if (blocked) return blocked;
