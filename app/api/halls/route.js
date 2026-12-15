@@ -1,7 +1,7 @@
 // Finds wedding halls in a city with their advertised per-head prices, capacity and phone,
 // using one Olostep Answers call. Everything returned comes from the venue's own public listing.
 
-import { answer } from "../../../lib/olostep.js";
+import { answer, hasOlostepKey } from "../../../lib/olostep.js";
 import { toPkr } from "../../../lib/money.js";
 import { cached, cleanSources } from "../../../lib/agent.js";
 import { canonicalCity } from "../../../lib/cities.js";
@@ -38,7 +38,7 @@ function perHead(v) {
 }
 
 export async function POST(req) {
-  if (!process.env.OLOSTEP_API_KEY) {
+  if (!hasOlostepKey()) {
     return Response.json({ error: "Live prices are not configured on this server: OLOSTEP_API_KEY is missing." }, { status: 503 });
   }
   const body = (await req.json().catch(() => null)) || {};
